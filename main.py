@@ -3,6 +3,7 @@
 
 Writes the one-line patch note announcing that human sleep has been
 fixed, to /output/entry.txt. Deterministic: the same line every run.
+The line is validated before writing so a malformed entry fails fast.
 """
 
 import os
@@ -33,12 +34,14 @@ LINE = (
     "confession about the neighbour's Wi-Fi password stays in the bedroom."
 )
 
+OUTPUT_NAME = "entry.txt"
+
 
 def main() -> None:
     validate_line(LINE)
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    output_path = os.path.join(out_dir, "entry.txt")
+    output_path = os.path.join(out_dir, OUTPUT_NAME)
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(LINE)
 
